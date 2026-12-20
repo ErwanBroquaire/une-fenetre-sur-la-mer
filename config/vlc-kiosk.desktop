@@ -1,0 +1,7 @@
+[Desktop Entry]
+Name=VLC Kiosk
+Comment=Session minimale Openbox avec VLC en plein écran
+Exec=/usr/local/bin/vlc-kiosk-session
+TryExec=/usr/local/bin/vlc-kiosk-session
+Icon=vlc
+Type=Application

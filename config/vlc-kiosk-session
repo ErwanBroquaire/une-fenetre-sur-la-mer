@@ -1,0 +1,33 @@
+#!/bin/sh
+# Session graphique minimale : Openbox + VLC avec restream MPEG-TS local.
+
+xset s off
+xset -dpms
+xset s noblank
+xsetroot -solid black
+
+openbox --sm-disable &
+unclutter -root &
+
+# Attendre que le service FFmpeg expose le flux MPEG-TS local.
+i=0
+while ! ss -ltn | grep -q ':1234[[:space:]]'; do
+    i=$((i+1))
+    if [ "$i" -ge 120 ]; then
+        echo 'Flux local indisponible après 120 secondes' >&2
+        exit 1
+    fi
+    sleep 1
+done
+
+exec /usr/bin/vlc \
+    --intf qt \
+    --vout=gles2 \
+    --avcodec-hw=drm_avcodec \
+    --avcodec-threads=4 \
+    --fullscreen \
+    --no-video-title-show \
+    --no-qt-privacy-ask \
+    --no-qt-fs-controller \
+    --no-metadata-network-access \
+    'tcp://127.0.0.1:1234'

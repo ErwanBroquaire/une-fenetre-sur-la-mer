@@ -1,0 +1,16 @@
+[Unit]
+Description=Restream HLS en MPEG-TS local pour VLC
+Wants=network-online.target
+After=network-online.target NetworkManager.service
+Before=lightdm.service
+
+[Service]
+Type=simple
+User=pi
+Group=pi
+ExecStart=/usr/bin/ffmpeg -hide_banner -loglevel warning -live_start_index -1 -i 'https://skaping2.quanteec.com/contents/encodings/live/2cd2aabc-4e85-4b27-746c-7561-6665-64-8a25-bfb5272eeeddd/media_0.m3u8' -map 0:v:0 -c:v copy -bsf:v h264_mp4toannexb -f mpegts 'tcp://127.0.0.1:1234?listen=1&listen_timeout=60000'
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

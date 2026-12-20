@@ -1,0 +1,14 @@
+vlc
+ffmpeg
+lightdm
+lightdm-gtk-greeter
+openbox
+xserver-xorg-core
+xserver-xorg-input-libinput
+xinit
+x11-xserver-utils
+x11-utils
+unclutter
+network-manager
+wpasupplicant
+iproute2
